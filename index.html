@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>ভয়েস স্টুডিও</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<main>
+<header class="hd"><div class="brand"><span class="logo"><b></b><b></b><b></b><b></b><b></b></span><div><h1>ভয়েস স্টুডিও</h1><p class="sub">লেখাকে প্রাণবন্ত কণ্ঠে বদলে দিন</p></div></div><button class="adm" id="admbtn" type="button" aria-label="অ্যাডমিন" title="অ্যাডমিন">🔒</button></header>
+<div id="msg" role="status"></div>
+
+<dialog id="adm"><form method="dialog" style="margin:0" onsubmit="return false">
+<h2>অ্যাডমিন</h2>
+<label for="key" style="margin-top:0">Cartesia API Key</label>
+<input id="key" type="password" placeholder="API key পেস্ট করুন" autocomplete="off">
+<small>Key শুধু এই ব্রাউজারে সেভ থাকে।</small>
+<div class="row" style="margin-top:12px"><button id="loadbtn" type="button">সেভ ও ভয়েস লোড</button><button class="sec" id="admx" type="button">বন্ধ করুন</button></div>
+<button class="sec" id="clrkey" type="button" style="width:100%;margin-top:8px">Key মুছে ফেলুন</button>
+</form></dialog>
+
+<section class="card">
+<label for="text" style="margin-top:0">আপনার লেখা</label>
+<textarea id="text" placeholder="এখানে যা লিখবেন সেটা ভয়েসে শুনবেন…"></textarea>
+<div class="row">
+<div><label for="lang">লেখার ভাষা</label><select id="lang"></select></div>
+<div><label for="model">মডেল</label><select id="model"><option>sonic-3</option><option>sonic-2</option><option>sonic-turbo</option></select></div>
+</div>
+<div class="chosen">নির্বাচিত ভয়েস: <b id="chosen">কোনোটি নয় (নিচ থেকে বেছে নিন)</b></div>
+<div style="margin-top:12px"><button class="big" id="go" type="button">🎧 ভয়েস তৈরি করুন</button></div>
+<audio id="player" controls hidden></audio>
+<div id="dl" style="margin-top:10px" hidden><a id="dla" download="voice.wav"><button class="sec" type="button">ডাউনলোড (WAV)</button></a></div>
+</section>
+
+<section class="card">
+<h2>সব ভয়েস <small id="cnt"></small></h2>
+<input id="q" type="search" placeholder="নাম বা বর্ণনা দিয়ে খুঁজুন">
+<div class="row" style="margin-top:8px">
+<select id="gender"><option value="">যেকোনো জেন্ডার</option><option value="feminine">নারী</option><option value="masculine">পুরুষ</option><option value="gender_neutral">নিরপেক্ষ</option></select>
+<select id="vlang"><option value="">যেকোনো ভাষা</option></select>
+</div>
+<div class="tabs"><button id="t-all" class="on" type="button">সব ভয়েস</button><button id="t-fav" type="button">সেভ করা ⭐</button></div>
+<div id="list"><p class="mut">ভয়েস এখনো লোড হয়নি। অ্যাডমিন (🔒) থেকে API key দিন।</p></div>
+<button class="sec" id="more" type="button" style="width:100%;margin-top:10px" hidden>আরও দেখান</button>
+<input id="vid" placeholder="অথবা নিজের Voice ID পেস্ট করুন" style="margin-top:12px">
+</section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
