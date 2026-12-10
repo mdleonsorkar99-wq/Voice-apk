@@ -90,7 +90,20 @@ $("go").onclick=async()=>{
   try{
     const url=await tts(id,text,$("lang").value);
     const p=$("player");p.src=url;p.hidden=false;p.play().catch(()=>{});
-    $("dla").href=url;$("dl").hidden=false;say("তৈরি হয়েছে ✓");
+    $("dla").href=url;$("dl").hidden=false;
+    $("dla").onclick=async ev=>{
+      const P=window.Capacitor&&Capacitor.Plugins;
+      if(!P||!P.Filesystem||!P.Share)return;
+      ev.preventDefault();
+      try{
+        const blob=await (await fetch(url)).blob();
+        const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(blob)});
+        const name="voice-"+Date.now()+".wav";
+        const f=await P.Filesystem.writeFile({path:name,data,directory:"CACHE"});
+        await P.Share.share({title:name,url:f.uri});
+      }catch(err){if(!/cancel/i.test(err.message||""))say("ডাউনলোড হয়নি: "+err.message,1)}
+    };
+    say("তৈরি হয়েছে ✓");
   }catch(e){say("ত্রুটি: "+e.message,1)}
   $("go").disabled=false;$("go").textContent="🎧 ভয়েস তৈরি করুন";
 };
@@ -105,3 +118,17 @@ $("t-all").onclick=()=>{tab="all";$("t-all").className="on";$("t-fav").className
 $("t-fav").onclick=()=>{tab="fav";$("t-fav").className="on";$("t-all").className="";shown=40;animNext=true;render()};
 loadVoices();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+const APPV=Number("__APP_VERSION__")||0;
+(async()=>{try{
+  const r=await fetch("https://api.github.com/repos/mdleonsorkar99-wq/Voice-apk/releases/latest");if(!r.ok)return;
+  const j=await r.json(),n=parseInt(String(j.tag_name).replace(/\D/g,""));
+  if(!APPV||!(n>APPV))return;
+  const a=(j.assets||[]).find(x=>/\.apk$/.test(x.name));
+  const d=document.createElement("div");
+  d.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99;background:#76b900;color:#000;padding:12px 14px;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:space-between";
+  d.innerHTML="<span>🔔 নতুন আপডেট এসেছে</span>";
+  const b=document.createElement("a");b.textContent="আপডেট করুন";b.href=a?a.browser_download_url:j.html_url;b.target="_blank";
+  b.style.cssText="background:#000;color:#fff;padding:8px 12px;text-decoration:none";
+  d.appendChild(b);document.body.appendChild(d);
+}catch(e){}})();
