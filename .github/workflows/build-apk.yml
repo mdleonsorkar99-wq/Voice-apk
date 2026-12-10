@@ -23,6 +23,8 @@ jobs:
         run: mkdir -p www && cp index.html style.css app.js sw.js manifest.webmanifest icon.svg www/
       - run: npm install
       - run: npx cap add android
+      - run: npm install --no-save @capacitor/assets
+      - run: npx capacitor-assets generate --android --iconBackgroundColor '#0a0a0a' --iconBackgroundColorDark '#0a0a0a'
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - name: Publish release
