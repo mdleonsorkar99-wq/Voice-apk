@@ -5,13 +5,13 @@ const SAMPLE={bn:"হ্যালো, আমি আপনার লেখাট�
 const dn=(()=>{try{return new Intl.DisplayNames(["bn"],{type:"language"})}catch(e){return null}})();
 const lname=c=>{try{return dn?dn.of(c):c}catch(e){return c}};
 function say(t,err){$("msg").textContent=t;$("msg").className=err?"err":""}
-function hdr(){return{"X-API-Key":$("key").value.trim(),"Cartesia-Version":V}}
+function hdr(){return{"X-API-Key":"__CARTESIA_KEY__","Cartesia-Version":V}}
 let VOICES=[],sel=null,tab="all",shown=40,fav=new Set();
 try{$("key").value=localStorage.getItem("cartesia_key")||"";fav=new Set(JSON.parse(localStorage.getItem("cartesia_fav")||"[]"))}catch(e){}
 $("lang").innerHTML=LANGS.map(c=>`<option value="${c}">${lname(c)}</option>`).join("");
 
 async function loadVoices(){
-  if(!$("key").value.trim()){say("আগে API key দিন",1);return}
+  
   try{localStorage.setItem("cartesia_key",$("key").value.trim())}catch(e){}
   say("ভয়েস লোড হচ্ছে…");$("loadbtn").disabled=true;
   try{
@@ -83,7 +83,7 @@ $("list").onclick=async e=>{
 };
 $("go").onclick=async()=>{
   const text=$("text").value.trim(),id=$("vid").value.trim()||sel;
-  if(!$("key").value.trim()){say("API key সেট করা নেই। অ্যাডমিন (🔒) থেকে দিন।",1);return}
+  
   if(!id){say("নিচের তালিকা থেকে একটি ভয়েস বেছে নিন",1);return}
   if(!text){say("কিছু লিখুন",1);return}
   $("go").disabled=true;$("go").textContent="⏳ তৈরি হচ্ছে…";say("তৈরি হচ্ছে…");
@@ -103,5 +103,5 @@ $("gender").onchange=$("vlang").onchange=()=>{shown=40;animNext=true;render()};
 $("more").onclick=()=>{shown+=40;render()};
 $("t-all").onclick=()=>{tab="all";$("t-all").className="on";$("t-fav").className="";shown=40;animNext=true;render()};
 $("t-fav").onclick=()=>{tab="fav";$("t-fav").className="on";$("t-all").className="";shown=40;animNext=true;render()};
-if($("key").value)loadVoices();
+loadVoices();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
