@@ -17,6 +17,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Insert key
+        run: sed -i "s|__CARTESIA_KEY__|${{ secrets.CARTESIA_KEY }}|" app.js
       - name: Prepare web folder
         run: mkdir -p www && cp index.html style.css app.js sw.js manifest.webmanifest icon.svg www/
       - run: npm install
